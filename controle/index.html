@@ -42,9 +42,9 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
 <body>
 <div id="controle">
   <div id="topo">
-    <div class="pequeno" data-b="pausa">PAUSA</div>
+    <div class="pequeno" data-b="select">SELECT</div>
     <div id="situacao" role="status">Conectando...</div>
-    <div class="pequeno" data-b="confirmar">OK</div>
+    <div class="pequeno" data-b="start">START</div>
   </div>
   <div id="direcional" aria-label="Direcional"><span class="e"></span><span class="d"></span><span class="c"></span><span class="b"></span></div>
   <div id="botoes">
@@ -60,7 +60,7 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (function () {
-  var PROTOCOLO = 1, PREFIXO = 'streets-sp-ctl-';
+  var PROTOCOLO = 2, PREFIXO = 'streets-sp-ctl-';
   var $ = function (id) { return document.getElementById(id); };
   var peer = null, ligacao = null, codigo = '', dedos = new Map(), ultimo = '[]', ultimaNoticia = 0, relogio = null;
 
