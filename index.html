@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streets of São Paulo · jogo de briga de rua para Android</title>
+<meta name="description" content="Briga de rua em pixel art por São Paulo: quatro lutadores, oito fases e chefes. Em breve no Google Play por R$ 9,90.">
+<meta name="theme-color" content="#0b0a1c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://streetsofsp.tiamat.ia.br/">
+<link rel="canonical" href="https://streetsofsp.tiamat.ia.br/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Streets of São Paulo">
+<meta property="og:description" content="Briga de rua em pixel art. Em breve no Google Play por R$ 9,90.">
+<meta property="og:image" content="https://streetsofsp.tiamat.ia.br/img/previa.jpg">
+<link rel="icon" href="img/icone.png">
+<style>
+:root{--noite:#0b0a1c;--azul:#10245c;--placa:#183e8c;--amarelo:#ffe14d;--coral:#ff5a4d;--ciano:#49d6ff;--texto:#f3f1ff;--suave:#bfc6ee;--tinta:#14101a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--noite);color:var(--texto);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+::selection{background:var(--amarelo);color:var(--tinta)}
+img{display:block;max-width:100%}
+.pixel{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+a{color:var(--ciano);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.miolo{width:min(1080px,100% - 32px);margin-inline:auto}
+
+header{background:#2b2350}
+header h1{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 28px;padding:clamp(18px,3.4vw,40px) 16px clamp(10px,2vw,22px)}
+header h1 img:first-child{width:min(440px,78vw)}
+header h1 img:last-child{width:min(372px,66vw)}
+header .cena{width:100%;height:clamp(230px,43vw,600px);object-fit:cover;object-position:center bottom}
+.chamada{background:var(--amarelo);color:var(--tinta);padding:20px 0}
+.chamada .miolo{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+.chamada p{font-size:clamp(22px,2.8vw,28px);font-weight:700;max-width:30ch;line-height:1.35}
+.botao{display:inline-block;background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px;transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}
+.botao:hover{background:var(--placa);transform:translateY(-2px)}
+.preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+section{padding:clamp(56px,9vw,104px) 0}
+section h2{margin-bottom:18px}
+section h2 img{height:clamp(40px,6.4vw,64px);width:auto;max-width:100%;object-fit:contain;object-position:left}
+.intro{max-width:62ch;color:var(--suave);margin-bottom:40px}
+
+.lutadores{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:6px solid var(--placa)}
+.lutadores li{text-align:center;padding:0 6px 22px}
+.boneco{width:192px;height:224px;margin:0 auto 6px;background-size:1152px 224px;animation:parado 1s steps(6) infinite}
+@keyframes parado{to{background-position-x:-1152px}}
+.lutadores h3{font-size:22px}
+.lutadores p{color:var(--suave);line-height:1.45}
+.lutadores b{display:block;color:var(--ciano);margin:2px 0 4px}
+
+.fundo-linha{background:var(--azul)}
+.linha{list-style:none;padding:0 0 0 34px;position:relative;display:grid;gap:52px}
+.linha::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:8px;background:var(--coral);border-radius:4px}
+.linha li{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.linha li::before{content:"";position:absolute;left:-33px;top:50%;width:20px;height:20px;margin-top:-10px;background:#fff;border:5px solid var(--tinta);border-radius:50%}
+.linha li:last-child::before{background:var(--amarelo)}
+.linha figure img{width:100%;aspect-ratio:16/9;border:4px solid var(--tinta);border-radius:6px}
+.linha h3{font-size:clamp(22px,2.8vw,28px);line-height:1.2;margin-bottom:6px}
+.linha p{color:var(--suave)}
+.linha .chefe{color:var(--amarelo);font-weight:700;margin-top:8px}
+
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;list-style:none;padding:0}
+.lista li{padding:16px 0;border-bottom:1px solid #2c2a5a}
+.lista strong{display:block;font-size:22px;line-height:1.35}
+.lista span{color:var(--suave)}
+
+.fim{background:var(--placa);text-align:center}
+.fim h2 img{margin-inline:auto;object-position:center}
+.fim p{max-width:46ch;margin:0 auto 26px}
+.fim .botao{background:var(--amarelo);color:var(--tinta)}
+.fim .botao:hover{background:#fff}
+footer{padding:32px 0 44px;color:var(--suave)}
+footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+
+@media (max-width:820px){
+  .lutadores{grid-template-columns:repeat(2,1fr);row-gap:24px}
+  .linha li{grid-template-columns:1fr;gap:14px}
+  .linha li::before{top:24px}
+  .lista{grid-template-columns:1fr}
+}
+@media (max-width:420px){.boneco{width:144px;height:168px;background-size:864px 168px;animation-name:parado-p}}
+@keyframes parado-p{to{background-position-x:-864px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boneco{animation:none}.botao{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><img class="pixel" src="img/t-nome1.png" alt="Streets of"><img class="pixel" src="img/t-nome2.png" alt="São Paulo"></h1>
+  <img class="cena pixel" src="img/cena.jpg" alt="Gabriel, Aline, Daniel e Davi na calçada de uma avenida ao entardecer, diante de um museu suspenso" width="1920" height="824">
+</header>
+
+<div class="chamada">
+  <div class="miolo">
+    <p>Briga de rua em pixel art. Em breve no Google Play por <span class="preco">R$ 9,90</span>.</p>
+    <a class="botao" href="mailto:contato@bifrost-solutions.com?subject=Quero%20saber%20quando%20Streets%20of%20S%C3%A3o%20Paulo%20sair">Pedir aviso do lançamento</a>
+  </div>
+</div>
+
+<main>
+<section aria-labelledby="h-lutadores">
+  <div class="miolo">
+    <h2 id="h-lutadores"><img class="pixel" src="img/t-lutadores.png" alt="Quem vai brigar"></h2>
+    <p class="intro">A Gangue da Catraca resolveu cobrar passagem para o povo andar na própria rua. Quatro amigos não gostaram. Cada um briga de um jeito e tem um golpe especial só seu.</p>
+    <ul class="lutadores">
+      <li><div class="boneco pixel" style="background-image:url(img/gabriel.png)" role="img" aria-label="Gabriel"></div><h3>Gabriel</h3><b>Solo de Rock</b><p>Ondas de som que acertam em volta.</p></li>
+      <li><div class="boneco pixel" style="background-image:url(img/aline.png)" role="img" aria-label="Aline"></div><h3>Aline</h3><b>Feitiço da Bruxa</b><p>Atinge quem estiver por perto.</p></li>
+      <li><div class="boneco pixel" style="background-image:url(img/daniel.png)" role="img" aria-label="Daniel"></div><h3>Daniel</h3><b>Robô Tokusatsu</b><p>Vira robô por alguns segundos.</p></li>
+      <li><div class="boneco pixel" style="background-image:url(img/davi.png)" role="img" aria-label="Davi"></div><h3>Davi</h3><b>Combo de Boxe</b><p>Sete socos com uppercut no fim.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fundo-linha" aria-labelledby="h-linha">
+  <div class="miolo">
+    <h2 id="h-linha"><img class="pixel" src="img/t-linha.png" alt="Oito paradas"></h2>
+    <p class="intro">Inspiradas em lugares conhecidos da cidade. Escolha a ordem das sete primeiras; a última só abre quando a cidade inteira estiver livre.</p>
+    <ol class="linha">
+      <li><figure><img src="img/fase1.jpg" loading="lazy" alt="Luta na avenida ao entardecer"></figure><div><h3>Avenida Pauliska</h3><p>O museu suspenso, a pirâmide de luzes e o trânsito do fim de tarde.</p><p class="chefe">Chefe: Zé Catraca</p></div></li>
+      <li><figure><img src="img/fase2.jpg" loading="lazy" alt="Luta em uma rua de sobrados ao meio-dia"></figure><div><h3>Kambuci</h3><p>Sobrados, oficinas e o bar da esquina ao meio-dia.</p><p class="chefe">Chefe: Tião Graxa</p></div></li>
+      <li><figure><img src="img/fase3.jpg" loading="lazy" alt="Luta contra ratos e lesmas em uma rua alagada"></figure><div><h3>Brazilândia anos 80</h3><p>O córrego transbordou e soltou ratazanas, baratonas e lesmões.</p><p class="chefe">Chefe: Ratão do Córrego</p></div></li>
+      <li><figure><img src="img/fase4.jpg" loading="lazy" alt="Luta em frente a um supermercado"></figure><div><h3>Parque Araryba</h3><p>Escadão, praça arborizada e o supermercado no sábado de festa.</p><p class="chefe">Chefe: Marcão Marreta</p></div></li>
+      <li><figure><img src="img/fase5.jpg" loading="lazy" alt="Luta em uma avenida com grafites"></figure><div><h3>Lins de Vasconselos</h3><p>Faculdade, escola de música e a entrada do parque na saída da aula.</p><p class="chefe">Chefe: Tonhão do Rolê</p></div></li>
+      <li><figure><img src="img/fase6.jpg" loading="lazy" alt="Luta em uma feira noturna com lanternas"></figure><div><h3>Liberdadi</h3><p>Torii, lanternas, feira de comida e o jardim oriental à noite.</p><p class="chefe">Chefe: Zeca Lanterna</p></div></li>
+      <li><figure><img src="img/fase7.jpg" loading="lazy" alt="Luta em uma rua de comércio lotada"></figure><div><h3>25 de Marso</h3><p>Camelôs, a ladeira, o mercadão e gente por todo lado.</p><p class="chefe">Chefe: Rainha da Muamba</p></div></li>
+      <li><figure><img src="img/fase8.jpg" loading="lazy" alt="Luta contra o chefe final na plataforma do metrô"></figure><div><h3>Estação Sê</h3><p>Da catedral à plataforma do metrô. O fim da linha.</p><p class="chefe">Chefe final: Doutor Catraca</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="h-jogo">
+  <div class="miolo">
+    <h2 id="h-jogo"><img class="pixel" src="img/t-jogo.png" alt="No seu bolso"></h2>
+    <ul class="lista">
+      <li><strong>Joga sem internet</strong><span>No ônibus, no metrô ou na fila.</span></li>
+      <li><strong>Sem anúncios nem compras no jogo</strong><span>Pagou uma vez, é seu.</span></li>
+      <li><strong>Toque ajustável ou controle</strong><span>Botões em três tamanhos, com vibração opcional.</span></li>
+      <li><strong>Três dificuldades</strong><span>Passeio, Normal e Treta Pesada.</span></li>
+      <li><strong>Progresso salvo</strong><span>Caiu? Continue do último trecho.</span></li>
+      <li><strong>Música original binaural</strong><span>Um tema por fase e por chefe. Use fones.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fim" aria-labelledby="h-lancamento">
+  <div class="miolo">
+    <h2 id="h-lancamento"><img class="pixel" src="img/t-lancamento.png" alt="Em breve"></h2>
+    <p>Para Android, no Google Play, por <span class="preco">R$ 9,90</span>. Mande um e-mail e avisamos quando sair.</p>
+    <a class="botao" href="mailto:contato@bifrost-solutions.com?subject=Quero%20saber%20quando%20Streets%20of%20S%C3%A3o%20Paulo%20sair">Pedir aviso do lançamento</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <span>Streets of São Paulo · Daniel Amaral</span>
+    <span><a href="mailto:contato@bifrost-solutions.com">contato@bifrost-solutions.com</a></span>
+    <a href="privacidade/">Política de privacidade</a>
+  </div>
+</footer>
+</body>
+</html>
