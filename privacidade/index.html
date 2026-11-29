@@ -86,12 +86,28 @@ a:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
   celular que já está jogando. Não divulgue o código. As bibliotecas carregadas da jsDelivr (PeerJS e gerador de QR code)
   têm a integridade verificada pelo navegador: se o arquivo mudar, ele não é executado.</p>
 
+  <h2>Dados de uso e login com o Google (versão no navegador)</h2>
+  <p>Para entender como o jogo é usado e melhorá-lo, a versão web envia ao <strong>Firebase</strong>, do Google:</p>
+  <ul>
+    <li>um código anônimo criado para o aparelho, sem nome nem e-mail;</li>
+    <li>tipo de aparelho, tamanho da tela, versão do jogo, tempo de carregamento e duração das sessões;</li>
+    <li>fases iniciadas e seu resultado, quedas, personagens, especiais usados, dificuldade, modo de jogo e quantos
+      celulares foram ligados.</li>
+  </ul>
+  <p>O envio começa depois do aviso mostrado no jogo e pode ser desligado em <strong>Opções &gt; Dados de uso</strong>.</p>
+  <p>O <strong>login com o Google</strong> é opcional e feito na página do controle no celular. Ao entrar, o Firebase
+  Authentication recebe os dados da sua conta (nome, e-mail e foto), e guardamos no banco o seu nome, a data do último
+  acesso e a ligação com as partidas feitas enquanto você estava conectado.</p>
+  <p>Base legal: legítimo interesse para as estatísticas anônimas e consentimento para o login. Os dados ficam em
+  servidores do Google e só o responsável pelo jogo os consulta. Para ver ou excluir os seus, escreva para
+  <a href="mailto:contato@bifrost-solutions.com">contato@bifrost-solutions.com</a>.</p>
+
   <h2>Contato por e-mail</h2>
   <p>Se você escrever para o endereço acima, por exemplo para pedir aviso do lançamento, seu e-mail será usado só para
   responder e avisar sobre o jogo. Peça a exclusão a qualquer momento pelo mesmo endereço.</p>
 
   <h2>Crianças e adolescentes</h2>
-  <p>O jogo é voltado a pessoas a partir de 13 anos e não solicita informações pessoais diretamente. O uso do Play Games
+  <p>O jogo é voltado a pessoas a partir de 13 anos e não pede informações pessoais para jogar; o login com o Google é opcional. O uso do Play Games
   segue as regras de idade e supervisão da Conta do Google.</p>
 
   <h2>Seus direitos e mudanças</h2>

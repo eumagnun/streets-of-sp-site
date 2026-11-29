@@ -16,7 +16,9 @@ body{background:#0b0a1c;color:#f3f1ff;font:600 16px/1.4 system-ui,-apple-system,
 #controle{position:fixed;inset:0;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
   display:grid;grid-template:auto 1fr / 1fr 1fr;gap:8px}
 #topo{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}
-#situacao{color:#9fb4ff;font-size:14px;text-align:center;flex:1}
+#meio{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+#situacao{color:#9fb4ff;font-size:14px;text-align:center}
+#conta{background:#fff;color:#1f1f1f;font-size:13px;padding:6px 14px;border-radius:99px;touch-action:manipulation}
 .pequeno{min-width:84px;height:44px;border-radius:8px;background:#2b2f55;display:grid;place-items:center;border:2px solid #7076ad}
 #direcional{align-self:center;justify-self:start;position:relative;width:min(66vh,40vw);aspect-ratio:1;border-radius:50%;background:#1b1e3d;border:3px solid #7076ad}
 #direcional span{position:absolute;width:0;height:0;border:4vmin solid transparent;opacity:.55}
@@ -43,7 +45,10 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
 <div id="controle">
   <div id="topo">
     <div class="pequeno" data-b="select">SELECT</div>
-    <div id="situacao" role="status">Conectando...</div>
+    <div id="meio">
+      <div id="situacao" role="status">Conectando...</div>
+      <button type="button" id="conta" hidden>Entrar com Google</button>
+    </div>
     <div class="pequeno" data-b="start">START</div>
   </div>
   <div id="direcional" aria-label="Direcional"><span class="e"></span><span class="d"></span><span class="c"></span><span class="b"></span></div>
@@ -113,6 +118,10 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
         if (m.t === 'ola') { lembrar(m.j); situacao(quem() + 'Conectado'); }
         if (m.t === 'pong') situacao(quem() + 'Conectado · atraso ' + Math.round((performance.now() - m.i) / 2) + ' ms');
         if (m.t === 'velho') situacao('Versões diferentes. Recarregue o jogo e esta página.');
+        if (m.t === 'sessao') {
+          window.sessaoDoJogo = { s: String(m.s), u: String(m.u), j: jogador < 0 ? 0 : jogador };
+          dispatchEvent(new CustomEvent('sessao-do-jogo', { detail: window.sessaoDoJogo }));
+        }
         if (m.t === 'cheia') pedirCodigo('A sala está cheia: já há quatro jogadores.');
       });
       c.on('close', function () { if (ligacao === c) pedirCodigo('A conexão caiu.'); });
@@ -162,7 +171,7 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
     return b ? [b.dataset.b] : [];
   }
   addEventListener('pointerdown', function (e) {
-    if (!$('entrada').hidden) return;
+    if (!$('entrada').hidden || e.target.closest('#conta')) return;  // o botão de conta é um clique comum
     e.preventDefault();
     var direcional = !!e.target.closest('#direcional');
     dedos.set(e.pointerId, { direcional: direcional, botoes: direcional ? direcoes(e.clientX, e.clientY) : sob(e.clientX, e.clientY) });
@@ -201,5 +210,6 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
   if (codigo.length === 5) conectar(); else pedirCodigo('Digite o código que aparece na tela do jogo.');
 })();
 </script>
+<script type="module" src="conta.js"></script>
 </body>
 </html>
