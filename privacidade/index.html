@@ -78,9 +78,13 @@ a:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
   </ul>
   <p>O responsável pelo jogo não armazena o conteúdo dessas partidas. Jogue apenas com quem você conhece.</p>
   <p>No computador e na TV, a tela inicial da versão web já prepara o <strong>controle no celular</strong>: mostra um QR code
-  e abre a conexão, mesmo que você não o use. Ele liga os dois aparelhos pelos mesmos serviços (PeerJS, STUN do Google e
-  jsDelivr) e transmite apenas os botões apertados. Quem tiver o código mostrado na tela pode assumir o controle: não o
-  divulgue.</p>
+  e abre a conexão, mesmo que você não o use. Até <strong>quatro celulares</strong> podem se ligar à mesma sala para jogar no
+  sofá, cada um como um jogador. Eles se ligam pelos mesmos serviços (PeerJS, STUN do Google e jsDelivr) e transmitem apenas
+  os botões apertados. O jogo e os celulares podem ver o endereço de IP uns dos outros durante a conexão. A página do
+  controle guarda no navegador do celular, só até fechar a aba, o número do jogador, para você voltar à mesma vaga.</p>
+  <p>Quem tiver o código mostrado na tela pode ocupar uma vaga livre da sala e apertar botões, mas não toma o lugar de um
+  celular que já está jogando. Não divulgue o código. As bibliotecas carregadas da jsDelivr (PeerJS e gerador de QR code)
+  têm a integridade verificada pelo navegador: se o arquivo mudar, ele não é executado.</p>
 
   <h2>Contato por e-mail</h2>
   <p>Se você escrever para o endereço acima, por exemplo para pedir aviso do lançamento, seu e-mail será usado só para

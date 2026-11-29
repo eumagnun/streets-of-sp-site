@@ -57,15 +57,25 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
   <input id="codigo" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Código">
   <button>Conectar</button>
 </form>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" integrity="sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR" crossorigin="anonymous"></script>
 <script>
 (function () {
-  var PROTOCOLO = 2, PREFIXO = 'streets-sp-ctl-';
+  var PROTOCOLO = 3, PREFIXO = 'streets-sp-ctl-';
   var $ = function (id) { return document.getElementById(id); };
-  var peer = null, ligacao = null, codigo = '', dedos = new Map(), ultimo = '[]', ultimaNoticia = 0, relogio = null;
+  var peer = null, ligacao = null, codigo = '', dedos = new Map(), ultimo = '[]', ultimaNoticia = 0, relogio = null, jogador = -1;
 
   function limpar(t) { return String(t).toUpperCase().replace(/[^ABCDEFGHJKLMNPQRSTUVWXYZ2-9]/g, '').slice(0, 5); }
   function situacao(t) { $('situacao').textContent = t; }
+  // Jogadores 1 a 4 (amarelo, azul, verde e rosa), como no jogo; lembrado para voltar à mesma vaga ao reconectar.
+  function quem() { return jogador < 0 ? '' : 'Jogador ' + (jogador + 1) + ' · '; }
+  function lembrar(j) {
+    jogador = j;
+    $('situacao').style.color = ['#ffe14d', '#49d6ff', '#7dffb0', '#ff7ad9'][j] || '#ffe14d';
+    try { sessionStorage.setItem('streets-jogador', String(j)); } catch (e) {}
+  }
+  function vagaAnterior() {
+    try { var v = sessionStorage.getItem('streets-jogador'); return v >= '0' && v <= '3' && v.length === 1 ? Number(v) : -1; } catch (e) { return -1; }
+  }
 
   function pedirCodigo(motivo) {
     fechar();
@@ -88,11 +98,11 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
       if (peer === meu && !(ligacao && ligacao.open)) pedirCodigo('Não deu para conectar. Use o mesmo Wi-Fi do jogo e confira o código.');
     }, 20000);
     meu.on('open', function () {
-      var c = ligacao = meu.connect(PREFIXO + codigo, { reliable: true, serialization: 'raw' });
+      var c = ligacao = meu.connect(PREFIXO + codigo, { reliable: true, serialization: 'raw', metadata: { j: vagaAnterior() } });
       c.on('open', function () {
         clearTimeout(prazo);
         ultimaNoticia = Date.now();
-        situacao('Conectado');
+        situacao(quem() + 'Conectado');
         enviar(true);
         relogio = setInterval(bater, 1000);
         bater();
@@ -100,8 +110,10 @@ button{font:inherit;background:#ffe14d;color:#14101a;border:0;border-radius:8px;
       c.on('data', function (d) {
         var m; try { m = JSON.parse(d); } catch (e) { return; }
         ultimaNoticia = Date.now();
-        if (m.t === 'pong') situacao('Conectado · atraso ' + Math.round((performance.now() - m.i) / 2) + ' ms');
+        if (m.t === 'ola') { lembrar(m.j); situacao(quem() + 'Conectado'); }
+        if (m.t === 'pong') situacao(quem() + 'Conectado · atraso ' + Math.round((performance.now() - m.i) / 2) + ' ms');
         if (m.t === 'velho') situacao('Versões diferentes. Recarregue o jogo e esta página.');
+        if (m.t === 'cheia') pedirCodigo('A sala está cheia: já há quatro jogadores.');
       });
       c.on('close', function () { if (ligacao === c) pedirCodigo('A conexão caiu.'); });
     });
