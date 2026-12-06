@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; script-src 'none'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streets of SP · briga de rua em pixel art para Android</title>
 <meta name="description" content="Streets of SP: briga de rua em pixel art por São Paulo, com quatro lutadores, oito fases e chefes. Disponível no Google Play por R$ 9,90.">
@@ -48,7 +48,7 @@ header .cena{width:100%;height:clamp(200px,34vw,720px);object-fit:cover;object-p
 .selo small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amarelo)}
 .selo strong{font-size:20px}
 .video{background:var(--tinta);padding:clamp(36px,6vw,64px) 0}
-.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:4px solid var(--amarelo);border-radius:6px;box-shadow:0 8px 0 #000}
+.video video,.video iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:4px solid var(--amarelo);border-radius:6px;box-shadow:0 8px 0 #000}
 .video p{margin-top:18px;text-align:center;color:var(--suave)}
 .inimigos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .inimigos li{background:#17163a;border-radius:8px;padding:14px 8px 12px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;min-height:300px}
@@ -142,10 +142,7 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-be
 
 <section class="video" aria-label="Abertura do jogo">
   <div class="miolo">
-    <video controls playsinline preload="metadata" poster="video/novela-abertura-poster.jpg" width="960" height="540">
-      <source src="video/novela-abertura.mp4" type="video/mp4">
-      Vídeo indisponível neste aparelho.
-    </video>
+    <iframe src="https://www.youtube-nocookie.com/embed/SCYCv_CD3J0" title="Abertura de Streets of SP" width="960" height="540" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <p>A abertura do jogo, em clima de novela: o pastel, a catraca e o Doutor Catraca. Ligue o som.</p>
   </div>
 </section>
