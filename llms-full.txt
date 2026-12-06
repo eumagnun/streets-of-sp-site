@@ -1,0 +1,65 @@
+# Streets of São Paulo: descrição completa
+
+Streets of São Paulo (Streets of SP) é um jogo de briga de rua em pixel art, inspirado nos clássicos de fliperama e ambientado em São Paulo. Foi feito por Daniel Amaral, da Bifrost Solutions, e está disponível para Android no Google Play: https://play.google.com/store/apps/details?id=br.com.eumagnun.streetsofsaopaulo
+
+## História
+A Gangue da Catraca resolveu cobrar passagem para o povo andar na própria rua. Quatro amigos não gostaram e decidiram liberar a cidade, bairro por bairro, até chegar ao chefe final, o Doutor Catraca, na plataforma do metrô.
+
+## Lutadores e golpes especiais
+- Gabriel: Solo de Rock, ondas de som que acertam em volta.
+- Aline: Ataque das Bestas, em que o cachorro e a gata saltam nos inimigos.
+- Daniel: Robô Tokusatsu, vira robô por alguns segundos.
+- Davi: Combo de Boxe, sete socos com uppercut no fim.
+
+## Fases (inspiradas em lugares reais de São Paulo)
+1. Avenida Pauliska: o museu suspenso, a pirâmide de luzes e o trânsito do fim de tarde. Chefe: Zé Catraca.
+2. Kambuci: sobrados, oficinas e o bar da esquina ao meio-dia. Chefe: Tião Graxa.
+3. Parque Araryba: escadão, praça arborizada e o supermercado no sábado de festa. Chefe: Marcão Marreta.
+4. Lins de Vasconselos: faculdade, escola de música e a entrada do parque. Chefe: Tonhão do Rolê.
+5. Liberdadi: torii, lanternas, feira de comida e jardim oriental à noite. Chefe: Zeca Lanterna.
+6. 25 de Marso: camelôs, a ladeira, o mercadão e gente por todo lado. Chefe: Rainha da Muamba.
+7. Estação Sê: da catedral à plataforma do metrô. Chefe final: Doutor Catraca.
+8. Fase secreta: abre ao terminar o jogo.
+As sete primeiras podem ser jogadas em qualquer ordem. Os nomes de lugares são paródias leves de bairros e pontos conhecidos da cidade.
+
+## Como se joga
+- Soco, chute, pulo e golpe especial; pegue lixeiras, caixotes, vasos, pneus e baldes do cenário e arremesse nos inimigos.
+- Os chefes ficam furiosos quando a vida baixa: ganham golpe novo e chamam reforço.
+- Entre as fases há uma cena de ônibus, com o ônibus na cor da região de destino, que pode ser pulada ou desligada nas opções.
+- Três dificuldades: Passeio, Normal e Treta Pesada. O progresso é salvo e dá para continuar do último trecho.
+- Controles de toque em três tamanhos, com vibração opcional, e suporte a controle de jogo.
+- Música original binaural, um tema por fase e por chefe (use fones de ouvido).
+- Funciona sem internet. Não tem anúncios nem compras dentro do jogo.
+
+## Privacidade
+O jogo guarda opções e progresso no aparelho e usa o Google Play Games para ranking e conquistas. Envia estatísticas de uso anônimas, que podem ser desligadas em Opções. Detalhes: https://streetsofsp.tiamat.ia.br/privacidade/
+
+## Perguntas frequentes
+P: O que é Streets of São Paulo?
+R: É um jogo de briga de rua (beat 'em up) em pixel art, ambientado em São Paulo. Quatro amigos, Gabriel, Aline, Daniel e Davi, enfrentam a Gangue da Catraca em oito fases inspiradas em lugares da cidade, com chefes, golpes especiais e música original.
+
+P: Streets of SP e Streets of São Paulo são o mesmo jogo?
+R: Sim. Streets of SP é o apelido curto de Streets of São Paulo.
+
+P: Onde baixar o jogo?
+R: No Google Play, para Android: https://play.google.com/store/apps/details?id=br.com.eumagnun.streetsofsaopaulo
+
+P: O jogo é gratuito?
+R: Por tempo limitado o jogo está gratuito no Google Play, em promoção até 20 de dezembro de 2026. Confira a condição atual na página da loja.
+
+P: O jogo funciona sem internet?
+R: Sim. Dá para jogar offline, no ônibus, no metrô ou na fila. A internet só é usada para recursos opcionais, como o ranking do Google Play Games.
+
+P: Tem anúncios ou compras dentro do jogo?
+R: Não. O jogo não tem anúncios nem compras dentro do aplicativo.
+
+P: Dá para jogar com controle?
+R: Sim. Além dos botões de toque, que são ajustáveis, o jogo aceita controle de jogo.
+
+P: Quantas fases e personagens tem?
+R: São quatro lutadores, cada um com um golpe especial, e oito fases: sete bairros paulistanos mais uma fase secreta, com um chefe em cada uma.
+
+P: Tem versão para iPhone, PC ou videogame?
+R: Por enquanto o jogo é só para Android.
+## Contato
+contato@bifrost-solutions.com

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://streetsofsp.tiamat.ia.br/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://streetsofsp.tiamat.ia.br/img/og.jpg</image:loc><image:title>Streets of São Paulo</image:title><image:caption>Os quatro lutadores na calçada de uma avenida</image:caption></image:image>
+    <image:image><image:loc>https://streetsofsp.tiamat.ia.br/img/captura-especial.jpg</image:loc><image:caption>Aline solta o Ataque das Bestas</image:caption></image:image>
+    <image:image><image:loc>https://streetsofsp.tiamat.ia.br/img/captura-selecao.jpg</image:loc><image:caption>Tela de escolha dos quatro lutadores</image:caption></image:image>
+    <image:image><image:loc>https://streetsofsp.tiamat.ia.br/img/fase6.jpg</image:loc><image:caption>Fase da Liberdade, uma feira noturna com lanternas</image:caption></image:image>
+    <image:image><image:loc>https://streetsofsp.tiamat.ia.br/img/fase7.jpg</image:loc><image:caption>Fase da rua 25 de Março, comércio lotado</image:caption></image:image>
+    <image:image><image:loc>https://streetsofsp.tiamat.ia.br/img/fase8.jpg</image:loc><image:caption>Chefe final na plataforma do metrô</image:caption></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://streetsofsp.tiamat.ia.br/video/streets-of-sp-poster.jpg</video:thumbnail_loc>
+      <video:title>Streets of São Paulo: gameplay</video:title>
+      <video:description>Um minuto de pancada com Aline, Daniel, Davi e Gabriel pelas ruas de São Paulo, com chefe e tudo.</video:description>
+      <video:content_loc>https://streetsofsp.tiamat.ia.br/video/streets-of-sp.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://streetsofsp.tiamat.ia.br/img/previa.jpg</video:thumbnail_loc>
+      <video:title>Streets of São Paulo: abertura do jogo</video:title>
+      <video:description>O pastel, a catraca e o Doutor Catraca, em clima de novela.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/SCYCv_CD3J0</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://streetsofsp.tiamat.ia.br/privacidade/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

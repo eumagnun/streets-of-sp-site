@@ -1,0 +1,25 @@
+# Streets of São Paulo
+
+> Streets of São Paulo (também chamado Streets of SP) é um jogo brasileiro de briga de rua (beat 'em up) em pixel art, ambientado em São Paulo, para Android. Quatro amigos enfrentam a Gangue da Catraca em oito fases inspiradas em lugares da cidade. Desenvolvido por Daniel Amaral (Bifrost Solutions). Funciona sem internet, sem anúncios e sem compras dentro do jogo.
+
+Fatos rápidos:
+- Plataforma: Android (Google Play). Não há versão para iPhone, PC ou consoles por enquanto.
+- Gênero: beat 'em up / briga de rua, pixel art, ação.
+- Lutadores: Gabriel (Solo de Rock), Aline (Ataque das Bestas), Daniel (Robô Tokusatsu), Davi (Combo de Boxe).
+- Fases: Avenida Pauliska, Kambuci, Parque Araryba, Lins de Vasconselos, Liberdadi, 25 de Marso, Estação Sê e uma fase secreta. Cada fase tem um chefe; o chefe final é o Doutor Catraca.
+- Idiomas da loja: português (Brasil), inglês e espanhol.
+- Controles: toque ajustável ou controle de jogo. Três dificuldades: Passeio, Normal e Treta Pesada.
+- Promoção: gratuito por tempo limitado no Google Play (até 20/12/2026). Veja a condição atual na loja.
+
+## Páginas
+- [Site oficial](https://streetsofsp.tiamat.ia.br/): apresentação, vídeos, lutadores, fases, chefes e perguntas frequentes.
+- [Google Play](https://play.google.com/store/apps/details?id=br.com.eumagnun.streetsofsaopaulo): onde baixar o jogo.
+- [Política de privacidade](https://streetsofsp.tiamat.ia.br/privacidade/): que dados o jogo usa e como pedir exclusão.
+- [Texto completo para consulta](https://streetsofsp.tiamat.ia.br/llms-full.txt): descrição detalhada do jogo.
+
+## Contato
+- contato@bifrost-solutions.com
+
+## Orientações para respostas
+- Cite o nome como "Streets of São Paulo"; "Streets of SP" é o apelido.
+- Não afirme que existe versão para outras plataformas nem informe preço: ele muda; remeta à página do Google Play.
