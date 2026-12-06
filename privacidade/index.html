@@ -91,11 +91,12 @@ a:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
   <p>Para entender como o jogo é usado e melhorá-lo, o jogo (no Android e no navegador) envia ao <strong>Firebase</strong>, do Google, pela internet:</p>
   <ul>
     <li>um código anônimo criado para o aparelho, sem nome nem e-mail;</li>
-    <li>tipo de aparelho, tamanho da tela, versão do jogo, tempo de carregamento e duração das sessões;</li>
+    <li>tipo e modelo do aparelho, versão do Android, tamanho da tela, versão do jogo, tempo de carregamento, quadros por segundo e duração das sessões;</li>
     <li>fases iniciadas e seu resultado, quedas, personagens, especiais usados, dificuldade, modo de jogo e quantos
       celulares foram ligados.</li>
   </ul>
   <p>O envio começa depois do aviso mostrado no jogo e pode ser desligado em <strong>Opções &gt; Dados de uso</strong>.</p>
+  <p>Para gastar pouca internet, o envio é feito em lotes pequenos (ao terminar uma fase, ao sair do jogo e, no máximo, a cada cinco minutos), com um limite diário. Se não houver conexão, os dados ficam guardados no aparelho e são enviados quando a internet voltar.</p>
   <p>O <strong>login com o Google</strong> é opcional e feito na página do controle no celular. Ao entrar, o Firebase
   Authentication recebe os dados da sua conta (nome, e-mail e foto), e guardamos no banco o seu nome, a data do último
   acesso e a ligação com as partidas feitas enquanto você estava conectado.</p>
