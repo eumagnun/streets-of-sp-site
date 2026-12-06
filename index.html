@@ -2,18 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Streets of São Paulo · jogo de briga de rua para Android</title>
-<meta name="description" content="Briga de rua em pixel art por São Paulo: quatro lutadores, oito fases e chefes. Em breve no Google Play por R$ 9,90.">
+<title>Streets of SP · briga de rua em pixel art para Android</title>
+<meta name="description" content="Streets of SP: briga de rua em pixel art por São Paulo, com quatro lutadores, oito fases e chefes. Em breve no Google Play por R$ 9,90.">
 <meta name="theme-color" content="#0b0a1c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://streetsofsp.tiamat.ia.br/">
 <link rel="canonical" href="https://streetsofsp.tiamat.ia.br/">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Streets of São Paulo">
-<meta property="og:description" content="Briga de rua em pixel art. Em breve no Google Play por R$ 9,90.">
+<meta property="og:title" content="Streets of SP">
+<meta property="og:description" content="Briga de rua em pixel art por São Paulo. Em breve no Google Play.">
 <meta property="og:image" content="https://streetsofsp.tiamat.ia.br/img/previa.jpg">
 <link rel="icon" href="img/icone.png">
 <style>
@@ -30,21 +30,40 @@ a:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
 
 header{background:#2b2350}
 header h1{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 28px;padding:clamp(18px,3.4vw,40px) 16px clamp(10px,2vw,22px)}
-header h1 img:first-child{width:min(440px,78vw)}
-header h1 img:last-child{width:min(372px,66vw)}
-header .cena{width:100%;height:clamp(230px,43vw,600px);object-fit:cover;object-position:center bottom}
+header h1{flex-direction:column;gap:6px}
+header h1 img:first-child{width:min(380px,74vw)}
+header h1 img:last-child{height:clamp(72px,12vw,112px);width:auto}
+header .cena{width:100%;height:clamp(200px,34vw,400px);object-fit:cover;object-position:center bottom}
 .chamada{background:var(--amarelo);color:var(--tinta);padding:20px 0}
-.chamada .miolo{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
-.chamada p{font-size:clamp(22px,2.8vw,28px);font-weight:700;max-width:30ch;line-height:1.35}
-.botao{display:inline-block;background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px;transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}
+.chamada .miolo{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.chamada p{font-size:clamp(20px,2.8vw,28px);font-weight:700;max-width:30ch;line-height:1.35}
+.botao{display:inline-flex;align-items:center;min-height:48px;background:var(--tinta);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px;transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}
 .botao:hover{background:var(--placa);transform:translateY(-2px)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .botao.secundario{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .botao.secundario:hover{background:var(--tinta);color:#fff}
 .preco{font-variant-numeric:tabular-nums;white-space:nowrap}
+.selo{display:inline-flex;align-items:center;gap:12px;background:var(--tinta);color:#fff;border-radius:8px;padding:9px 20px 9px 14px;box-shadow:0 4px 0 #000;line-height:1.15}
+.selo svg{width:30px;height:30px;flex:none}
+.selo small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--amarelo)}
+.selo strong{font-size:20px}
+.video{background:var(--tinta);padding:clamp(36px,6vw,64px) 0}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:4px solid var(--amarelo);border-radius:6px;box-shadow:0 8px 0 #000}
+.video p{margin-top:18px;text-align:center;color:var(--suave)}
+.inimigos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.inimigos li{background:#17163a;border-radius:8px;padding:14px 8px 12px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;min-height:300px}
+.inimigos img{width:calc(var(--w)*1px);max-width:100%;height:auto}
+.inimigos li.chefe{box-shadow:inset 0 0 0 2px var(--coral)}
+.inimigos b{display:block;line-height:1.2}
+.inimigos span{font-size:14px;color:var(--suave);line-height:1.2}
+.inimigos .chefe span{color:var(--amarelo)}
+.capturas{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.capturas img{width:100%;aspect-ratio:16/9;border:4px solid var(--tinta);border-radius:6px}
+.capturas figcaption{margin-top:8px;color:var(--suave);font-size:15px}
 
 section{padding:clamp(56px,9vw,104px) 0}
 section h2{margin-bottom:18px}
+section h2.texto-h2{font-size:clamp(28px,5vw,44px);line-height:1.1;color:var(--amarelo);font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.01em}
 section h2 img{height:clamp(40px,6.4vw,64px);width:auto;max-width:100%;object-fit:contain;object-position:left}
 .intro{max-width:62ch;color:var(--suave);margin-bottom:40px}
 
@@ -88,6 +107,7 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-be
   .linha li{grid-template-columns:1fr;gap:14px}
   .linha li::before{top:24px}
   .lista{grid-template-columns:1fr}
+  .capturas{grid-template-columns:1fr}
 }
 @media (max-width:420px){.boneco{width:144px;height:168px;background-size:864px 168px;animation-name:parado-p}}
 @keyframes parado-p{to{background-position-x:-864px}}
@@ -97,19 +117,29 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-be
 <body>
 
 <header>
-  <h1><img class="pixel" src="img/t-nome1.png" alt="Streets of"><img class="pixel" src="img/t-nome2.png" alt="São Paulo"></h1>
+  <h1><img class="pixel" src="img/t-nome1.png" alt="Streets of"><img class="pixel" src="img/t-nome2.png" alt="SP"></h1>
   <img class="cena pixel" src="img/cena.jpg" alt="Gabriel, Aline, Daniel e Davi na calçada de uma avenida ao entardecer, diante de um museu suspenso" width="1920" height="824">
 </header>
 
 <div class="chamada">
   <div class="miolo">
-    <p>Briga de rua em pixel art. Em breve no Google Play por <span class="preco">R$ 9,90</span>.</p>
+    <p>Briga de rua em pixel art por São Paulo. Só para Android, por <span class="preco">R$ 9,90</span>.</p>
     <div class="acoes">
-      <a class="botao" href="https://eumagnun.github.io/pancadaria-na-pauleska/">Jogar a demonstração grátis</a>
-      <a class="botao secundario" href="mailto:contato@bifrost-solutions.com?subject=Quero%20saber%20quando%20Streets%20of%20S%C3%A3o%20Paulo%20sair">Pedir aviso do lançamento</a>
+      <span class="selo" role="img" aria-label="Em breve no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#49d6ff" d="M3 2.5v19l9.5-9.5z"/><path fill="#ffe14d" d="M12.5 12l3.2-3.2L19.5 11c1 .6 1 2.4 0 3l-3.8 2.2z"/><path fill="#ff5a4d" d="M3 21.5l9.5-9.5 3.2 3.2L5.2 22.2c-1 .6-2.2 0-2.2-.7z"/><path fill="#7cf08a" d="M3 2.5c0-.7 1.2-1.300 2.200-.7l10.500 6-3.200 3.200z"/></svg><span><small>Em breve no</small><strong>Google Play</strong></span></span>
+      <a class="botao secundario" href="mailto:contato@bifrost-solutions.com?subject=Quero%20saber%20quando%20Streets%20of%20SP%20sair">Pedir aviso do lançamento</a>
     </div>
   </div>
 </div>
+
+<section class="video" aria-label="Vídeo de apresentação">
+  <div class="miolo">
+    <video controls muted playsinline preload="metadata" poster="video/streets-of-sp-poster.jpg" width="1280" height="720">
+      <source src="video/streets-of-sp.mp4" type="video/mp4">
+      Vídeo indisponível neste aparelho.
+    </video>
+    <p>Um minuto de pancada: Aline, Daniel, Davi e Gabriel pelas ruas de São Paulo, com chefe e tudo. Ligue o som.</p>
+  </div>
+</section>
 
 <main>
 <section aria-labelledby="h-lutadores">
@@ -132,7 +162,7 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-be
     <ol class="linha">
       <li><figure><img src="img/fase1.jpg" loading="lazy" alt="Luta na avenida ao entardecer"></figure><div><h3>Avenida Pauliska</h3><p>O museu suspenso, a pirâmide de luzes e o trânsito do fim de tarde.</p><p class="chefe">Chefe: Zé Catraca</p></div></li>
       <li><figure><img src="img/fase2.jpg" loading="lazy" alt="Luta em uma rua de sobrados ao meio-dia"></figure><div><h3>Kambuci</h3><p>Sobrados, oficinas e o bar da esquina ao meio-dia.</p><p class="chefe">Chefe: Tião Graxa</p></div></li>
-      <li><figure><img src="img/fase3.jpg" loading="lazy" alt="Luta contra ratos e lesmas em uma rua alagada"></figure><div><h3>Brazilândia anos 80</h3><p>O córrego transbordou e soltou ratazanas, baratonas e lesmões.</p><p class="chefe">Chefe: Ratão do Córrego</p></div></li>
+      <li><figure style="display:grid;place-items:center;min-height:120px;background:#1b1638;color:#6c7cc0;font:700 72px/1 monospace" aria-hidden="true">?</figure><div><h3>Fase secreta</h3><p>Termine o jogo para descobrir o que mais espera nas ruas de São Paulo.</p><p class="chefe">Chefe: ???</p></div></li>
       <li><figure><img src="img/fase4.jpg" loading="lazy" alt="Luta em frente a um supermercado"></figure><div><h3>Parque Araryba</h3><p>Escadão, praça arborizada e o supermercado no sábado de festa.</p><p class="chefe">Chefe: Marcão Marreta</p></div></li>
       <li><figure><img src="img/fase5.jpg" loading="lazy" alt="Luta em uma avenida com grafites"></figure><div><h3>Lins de Vasconselos</h3><p>Faculdade, escola de música e a entrada do parque na saída da aula.</p><p class="chefe">Chefe: Tonhão do Rolê</p></div></li>
       <li><figure><img src="img/fase6.jpg" loading="lazy" alt="Luta em uma feira noturna com lanternas"></figure><div><h3>Liberdadi</h3><p>Torii, lanternas, feira de comida e o jardim oriental à noite.</p><p class="chefe">Chefe: Zeca Lanterna</p></div></li>
@@ -142,13 +172,36 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-be
   </div>
 </section>
 
+<section class="fundo-linha" aria-labelledby="h-inimigos">
+  <div class="miolo">
+    <h2 id="h-inimigos" class="texto-h2">Bicho solto e chefe furioso</h2>
+    <p class="intro">Todo bairro tem capanga na esquina e um chefe no fim da rua. Quando a vida do chefe baixa, ele perde a paciência: golpe novo e reforço na luta.</p>
+    <ul class="inimigos">
+      <li><img class="pixel" src="img/inimigos/mano.png" style="--w:88" alt="" loading="lazy"><b>Mano Treta</b><span>Capanga</span></li>
+      <li><img class="pixel" src="img/inimigos/correria.png" style="--w:84" alt="" loading="lazy"><b>Correria</b><span>Capanga</span></li>
+      <li><img class="pixel" src="img/inimigos/armario.png" style="--w:104" alt="" loading="lazy"><b>Armário</b><span>Brutamontes</span></li>
+      <li class="chefe"><img class="pixel" src="img/inimigos/chefe.png" style="--w:118" alt="" loading="lazy"><b>Zé Catraca</b><span>Chefe · Pauliska</span></li>
+      <li class="chefe"><img class="pixel" src="img/inimigos/chefe2.png" style="--w:122" alt="" loading="lazy"><b>Tião Graxa</b><span>Chefe · Kambuci</span></li>
+      <li class="chefe"><img class="pixel" src="img/inimigos/chefe3.png" style="--w:122" alt="" loading="lazy"><b>Marcão Marreta</b><span>Chefe · Araryba</span></li>
+      <li class="chefe"><img class="pixel" src="img/inimigos/chefe4.png" style="--w:118" alt="" loading="lazy"><b>Tonhão do Rolê</b><span>Chefe · Lins</span></li>
+      <li class="chefe"><img class="pixel" src="img/inimigos/chefe5.png" style="--w:116" alt="" loading="lazy"><b>Zeca Lanterna</b><span>Chefe · Liberdadi</span></li>
+      <li class="chefe"><img class="pixel" src="img/inimigos/chefe6.png" style="--w:114" alt="" loading="lazy"><b>Rainha da Muamba</b><span>Chefe · 25 de Marso</span></li>
+      <li class="chefe"><img class="pixel" src="img/inimigos/chefe7.png" style="--w:132" alt="" loading="lazy"><b>Doutor Catraca</b><span>Chefe final</span></li>
+    </ul>
+    <div class="capturas">
+      <figure><img class="pixel" src="img/captura-especial.jpg" loading="lazy" width="960" height="540" alt="Aline solta o Ataque das Bestas e o cachorro e a gata saltam sobre os inimigos"><figcaption>Aline e o Ataque das Bestas.</figcaption></figure>
+      <figure><img class="pixel" src="img/captura-selecao.jpg" loading="lazy" width="960" height="540" alt="Tela de escolha dos quatro lutadores"><figcaption>Escolha seu lutador: cada um tem um especial.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-jogo">
   <div class="miolo">
     <h2 id="h-jogo"><img class="pixel" src="img/t-jogo.png" alt="No seu bolso"></h2>
     <ul class="lista">
       <li><strong>Joga sem internet</strong><span>No ônibus, no metrô ou na fila.</span></li>
       <li><strong>Sem anúncios nem compras no jogo</strong><span>Pagou uma vez, é seu.</span></li>
-      <li><strong>Toque ajustável ou controle</strong><span>Botões em três tamanhos, com vibração opcional.</span></li>
+      <li><strong>Toque ajustável ou controle</strong><span>Botões em três tamanhos, com vibração opcional; aceita controle de jogo.</span></li>
       <li><strong>Três dificuldades</strong><span>Passeio, Normal e Treta Pesada.</span></li>
       <li><strong>Progresso salvo</strong><span>Caiu? Continue do último trecho.</span></li>
       <li><strong>Música original binaural</strong><span>Um tema por fase e por chefe. Use fones.</span></li>
@@ -159,10 +212,10 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-be
 <section class="fim" aria-labelledby="h-lancamento">
   <div class="miolo">
     <h2 id="h-lancamento"><img class="pixel" src="img/t-lancamento.png" alt="Em breve"></h2>
-    <p>Jogue agora as três primeiras fases no navegador. O jogo completo sai para Android, no Google Play, por <span class="preco">R$ 9,90</span>.</p>
+    <p>O jogo completo sai para Android, no Google Play, por <span class="preco">R$ 9,90</span>. Quer saber no dia?</p>
     <div class="acoes">
-      <a class="botao" href="https://eumagnun.github.io/pancadaria-na-pauleska/">Jogar a demonstração grátis</a>
-      <a class="botao secundario" href="mailto:contato@bifrost-solutions.com?subject=Quero%20saber%20quando%20Streets%20of%20S%C3%A3o%20Paulo%20sair">Pedir aviso do lançamento</a>
+      <span class="selo" role="img" aria-label="Em breve no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#49d6ff" d="M3 2.5v19l9.5-9.5z"/><path fill="#ffe14d" d="M12.5 12l3.2-3.2L19.5 11c1 .6 1 2.4 0 3l-3.8 2.2z"/><path fill="#ff5a4d" d="M3 21.5l9.5-9.5 3.2 3.2L5.2 22.2c-1 .6-2.2 0-2.2-.7z"/><path fill="#7cf08a" d="M3 2.5c0-.7 1.2-1.300 2.200-.7l10.500 6-3.200 3.200z"/></svg><span><small>Em breve no</small><strong>Google Play</strong></span></span>
+      <a class="botao" href="mailto:contato@bifrost-solutions.com?subject=Quero%20saber%20quando%20Streets%20of%20SP%20sair">Pedir aviso do lançamento</a>
     </div>
   </div>
 </section>
@@ -170,7 +223,7 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-be
 
 <footer>
   <div class="miolo">
-    <span>Streets of São Paulo · Daniel Amaral</span>
+    <span>Streets of SP · Daniel Amaral</span>
     <span><a href="mailto:contato@bifrost-solutions.com">contato@bifrost-solutions.com</a></span>
     <a href="privacidade/">Política de privacidade</a>
   </div>

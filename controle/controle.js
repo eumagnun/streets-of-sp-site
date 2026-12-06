@@ -1,4 +1,4 @@
-// Controle no celular de Streets of São Paulo: botões, conexão (PeerJS) e estado.
+// Controle no celular de Streets of SP: botões, conexão (PeerJS) e estado.
 (function () {
   var PROTOCOLO = 3, PREFIXO = 'streets-sp-ctl-';
   var $ = function (id) { return document.getElementById(id); };
