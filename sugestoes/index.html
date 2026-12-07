@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://streetsofsp-default-rtdb.firebaseio.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugestões · Streets of São Paulo</title>
+<meta name="description" content="Mande ideias, problemas e elogios sobre o jogo Streets of São Paulo.">
+<link rel="canonical" href="https://streetsofsp.tiamat.ia.br/sugestoes/">
+<link rel="icon" href="../img/icone.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b0a1c;color:#f3f1ff;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 16px 120px}
+main{max-width:560px;margin:auto}
+h1{color:#ffe14d;font-size:28px;margin:12px 0 6px;text-wrap:balance}
+p{margin-bottom:14px;color:#bfc6ee}
+a{color:#49d6ff}
+fieldset{border:0;margin:18px 0}
+legend,label.campo{display:block;font-weight:700;margin-bottom:6px;color:#f3f1ff}
+.tipos{display:flex;flex-wrap:wrap;gap:10px}
+.tipos label{border:2px solid #49d6ff;border-radius:8px;padding:8px 14px;cursor:pointer}
+.tipos label:has(:checked){background:#49d6ff;color:#14101a;font-weight:700}
+.tipos input{position:absolute;opacity:0}
+.tipos label:has(:focus-visible){outline:3px solid #ffe14d;outline-offset:2px}
+textarea,input[type=text]{width:100%;font:inherit;color:#f3f1ff;background:#14101a;border:2px solid #3b4a8c;border-radius:8px;padding:10px 12px}
+textarea:focus,input[type=text]:focus{border-color:#ffe14d;outline:none}
+small{color:#bfc6ee;display:block;margin:4px 0 16px}
+.isca{position:absolute;left:-9999px}
+button{font:inherit;font-weight:800;background:#ffe14d;color:#14101a;border:0;border-radius:8px;padding:12px 26px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#aviso{margin-top:14px;color:#f3f1ff;font-weight:700}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="../">Voltar ao site</a></p>
+  <h1>Manda a sua ideia</h1>
+  <p>Sugestão de fase, golpe, personagem, um problema que apareceu ou só um recado. A gente lê tudo.</p>
+  <noscript><p>Para enviar, ative o JavaScript ou escreva para <a href="mailto:contato@bifrost-solutions.com">contato@bifrost-solutions.com</a>.</p></noscript>
+  <form id="formulario">
+    <fieldset>
+      <legend>Sobre o quê?</legend>
+      <div class="tipos">
+        <label><input type="radio" name="tipo" value="ideia" checked>Ideia</label>
+        <label><input type="radio" name="tipo" value="problema">Problema</label>
+        <label><input type="radio" name="tipo" value="elogio">Elogio</label>
+      </div>
+    </fieldset>
+    <label class="campo" for="mensagem">Sua mensagem</label>
+    <textarea id="mensagem" rows="6" minlength="5" maxlength="1000" required></textarea>
+    <small>Até 1000 letras. Não escreva dados pessoais aqui.</small>
+    <label class="campo" for="contato">Contato (opcional)</label>
+    <input type="text" id="contato" maxlength="120" autocomplete="email">
+    <small>E-mail ou @ de rede social, se quiser resposta. Veja a <a href="../privacidade/#sugestoes">política de privacidade</a>.</small>
+    <label class="isca" aria-hidden="true">Não preencha<input type="text" id="site" tabindex="-1" autocomplete="off"></label>
+    <button type="submit" id="enviar">Enviar</button>
+  </form>
+  <p id="aviso" role="status"></p>
+</main>
+<script src="sugestoes.js"></script>
+<script src="../medicao.js"></script>
+</body>
+</html>
